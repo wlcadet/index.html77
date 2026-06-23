@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content=" Meki">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Hub Website</title>
+
+    <style>
+        /* Student Name: Meki */
+        /* Admission Number: 26-0479 */
+        /* Web Development Practical */
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: lightblue;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Bar */
+        nav{
+            background-color: navy;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover{
+            color: yellow;
+        }
+
+        header{
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1,h2{
+            text-align: center;
+        }
+
+        /* Table Styling */
+        table{
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th{
+            background-color: green;
+            color: white;
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        td{
+            background-color: #f2f2f2;
+            padding: 10px;
+            border: 1px solid black;
+            text-align: center;
+        }
+
+        /* Image and Video Grid */
+        .grid-container{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .grid-container img,
+        .grid-container iframe{
+            width: 100%;
+            height: 250px;
+            border: 2px solid black;
+        }
+
+        /* Form Styling */
+        form{
+            width: 50%;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        label{
+            font-weight: bold;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        button{
+            background-color: navy;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: green;
+        }
+
+        footer{
+            text-align: center;
+            background-color: navy;
+            color: white;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body onload="welcomeMessage()">
+
+    <!-- Navigation Section -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Header Section -->
+    <header id="home">
+        <h1>Gaming Hub Website</h1>
+        <p>Welcome to Gaming Hub. This website provides information about popular games.</p>
+
+        <h3>Name: Risper Meki</h3>
+        <h3>Admission Number: 26-0479</h3>
+    </header>
+
+    <!-- Table Section -->
+    <section id="games">
+        <h2>Popular Games Table</h2>
+
+        <table>
+            <tr>
+                <th>Game Name</th>
+                <th>Genre</th>
+                <th>Platform</th>
+                <th>Rating</th>
+            </tr>
+
+            <tr>
+                <td>FIFA 25</td>
+                <td>Sports</td>
+                <td>PS5</td>
+                <td>9.0</td>
+            </tr>
+
+            <tr>
+                <td>GTA V</td>
+                <td>Action</td>
+                <td>PC</td>
+                <td>9.5</td>
+            </tr>
+
+            <tr>
+                <td>Minecraft</td>
+                <td>Adventure</td>
+                <td>Mobile</td>
+                <td>9.2</td>
+            </tr>
+
+            <tr>
+                <td>Call of Duty</td>
+                <td>Shooter</td>
+                <td>PC</td>
+                <td>8.8</td>
+            </tr>
+        </table>
+    </section>
+
+    <br>
+
+    <!-- Image and Video Grid -->
+    <section id="gallery">
+        <h2>Images and Videos</h2>
+
+        <div class="grid-container">
+
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e" alt="Gaming Setup">
+
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420" alt="Gaming Controller">
+
+            <iframe src="https://www.youtube.com/embed/GeR3mONwQ1s"
+                    title="Gaming Video">
+            </iframe>
+
+            <iframe src="https://www.youtube.com/embed/Rv7xLt5yNsM"
+                    title="Gaming Trailer">
+            </iframe>
+
+        </div>
+    </section>
+
+    <br>
+
+    <!-- Form Section -->
+    <section id="contact">
+        <h2>Registration Form</h2>
+
+        <form onsubmit="return validateForm()">
+
+            <label>Name</label>
+            <input type="text" id="name">
+
+            <label>Email</label>
+            <input type="email" id="email">
+
+            <label>Phone Number</label>
+            <input type="text" id="phone">
+
+            <label>Gender</label>
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Gaming Hub Website Project</p>
+        <p>Email: estermeki@gmail.com</p>
+        <p>Phone: 0115330423</p>
+    </footer>
+
+    <script>
+        // Welcome Popup Message
+        function welcomeMessage(){
+            alert("Welcome to Gaming Hub Website");
+        }
+
+        // Form Validation
+        function validateForm(){
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let gender = document.getElementById("gender").value;
+
+            if(name === "" || email === "" || phone === "" || gender === ""){
+                alert("Please fill all fields.");
+                return false;
+            }
+
+            alert("Form Submitted Successfully");
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>
